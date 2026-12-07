@@ -974,6 +974,7 @@ const MAPA_CNPJ = {
   '37492271000707':{grupo:'FERM',nome:'FOSTER ASA NORTE'},
   '37492271000979':{grupo:'FERM',nome:'FOSTER NOROESTE'},
   '37492271000898':{grupo:'FERM',nome:'FOSTER GUARA'},
+  '68024969000136':{grupo:'NAZO BH',nome:'NAZO BH'},   // matriz avulsa (MG), sem grupo societário
 };
 
 // CNPJ não cadastrado acima? Se a raiz (8 primeiros dígitos) pertence a um grupo conhecido, assume o mesmo grupo.
@@ -3444,7 +3445,7 @@ const _gorjValor = it => (it.total_sem_desconto!=null && it.total_sem_desconto!=
 // ICMS PROTEGE GOIÁS: contribuição exclusiva de empresas de GO (valor digitado — vem da apuração de GO)
 const COM_PROTEGE_GO = ['NAZO GOIANIA'];
 const temProtegeGO = emp => COM_PROTEGE_GO.includes(String(emp||'').toUpperCase());
-const SEM_FUNDOS_DF = ['NAZO GOIANIA','CAJU ITAIM SP'];
+const SEM_FUNDOS_DF = ['NAZO GOIANIA','CAJU ITAIM SP','NAZO BH'];
 const fundosDF = emp => !SEM_FUNDOS_DF.includes(String(emp||'').toUpperCase());
 const GORJ_LIM_ICMS_PADRAO = 0.10;
 const GORJ_LIM_ICMS_EMP = {};
@@ -3601,6 +3602,7 @@ const DRE_EMP_DEFAULT = {
   'FOSTER ASA NORTE':'FB05 - ASN',
   'FOSTER NOROESTE':'',
   'FOSTER GUARA':'',
+  'NAZO BH':'NAZO BH',
 };
 
 // <DRE-CORE-START> (funções puras — também testadas fora do navegador)
